@@ -1,0 +1,56 @@
+# Identifying haloacetic acid peaks in drinking water
+
+Core Python analysis of site and date selection in the fourth U.S. Unregulated
+Contaminant Monitoring Rule (UCMR 4). It compares the five regulated haloacetic
+acids with four additional brominated acids, reconstructs concentrations at
+held-out sites, and evaluates how reporting limits affect peak identification.
+
+## Data
+
+Download the following two public ZIP archives. Keep them compressed and store
+them outside the repository.
+
+1. On the [EPA occurrence data page](https://www.epa.gov/dwucmr/occurrence-data-unregulated-contaminant-monitoring-rule),
+   choose **UCMR 4 Occurrence Data Text Files**, the national release. The
+   analysis reads UCMR4_All.txt, UCMR4_HAA_Indicators.txt and
+   UCMR4_HAA_AddtlDataElem.txt.
+2. Download the [individual acid data archive](https://github.com/wraseman/haa-cytotoxicity-occurrence/archive/e0dd19e8f392ac08aa3a00e6c09622014d074e7c.zip)
+   accompanying [Peterson et al. (2023)](https://doi.org/10.1002/aws2.1351).
+   The analysis reads four workbooks in the UCMR4 FOIA folder of this
+   [repository snapshot](https://github.com/wraseman/haa-cytotoxicity-occurrence/tree/e0dd19e8f392ac08aa3a00e6c09622014d074e7c).
+
+## Run
+
+Use Python 3.13.2 in a clean environment. From the repository root, replace
+the three paths with your two downloads and a new or empty output directory.
+
+    python -m pip install -r requirements.txt
+    python src/run.py /path/to/ucmr4.zip /path/to/assays.zip /path/to/results
+
+The analysis runs locally with one thread per numerical library. It writes
+intermediate Parquet files and tabular results to the chosen directory.
+No network connection is needed after installation and data download.
+
+## Analysis and output
+
+- aggregate.py, match.py and build.py link the two sources and construct
+  repeated site histories. The matched data contain 63,432 samples from
+  4,924 systems. The synchronized panel contains 1,030 systems with four
+  sites on each of four dates.
+- learn.py, score.py and evaluate.py fit four sets of models and score
+  held-out predictions. H uses history, A adds concurrent HAA4 at a
+  reference site, X adds the local HAA5 profiles, and AX adds both.
+  Each site serves once as the reference on the last date. Check scores.csv
+  for concentration errors and identification rates.
+- contrasts.py and shortfall.py compare selecting a site on a given date
+  with selecting a date for a given site. switches.py counts improvements
+  and losses in identification relative to history, averaging over ties.
+  Each three-site comparison contributes one row to the paired calculation.
+- ranks.py and certify.py evaluate ranking rules, interval endpoints and
+  unambiguous peaks. censor.py considers the 75 possible rankings of four
+  sites including ties. check_peaks.py independently verifies the critical
+  site ranges and writes threshold_bootstrap.csv.
+
+The assertions use the linked data releases above. Changes to the public
+records can change the matched cohort. The historical archive comparisons
+and Ontario analyses are outside the scope of this repository.
