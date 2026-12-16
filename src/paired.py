@@ -62,7 +62,7 @@ if __name__=='__main__':
     s['dates'] = g.size()
     s.to_csv(src/'paired_systems.csv')
     rows=[paired(a,t) for t,a in [('complete',q),('native_nd',r[r.nd>0]),('all_four_nd',r[r.nd==4]),('four_TBAA_nd',r[r.TBAA_nd==4]),('partial_nd',r[(r.nd>0)&(r.nd<4)])]]
-    pd.DataFrame(rows,columns='panel dates systems before after batch upper proxy blind pair rounds batch_rounds win loss syswin sysloss persystem persystem_lo persystem_hi fraction lo hi unresolved_tests random reverse lower_order'.split()).to_csv(src/'paired.csv',index=False)
+    pd.DataFrame(rows,columns='panel dates systems before after batch upper proxy blind pair rounds batch_rounds win loss syswin sysloss persystem persystem_lo persystem_hi fraction lo hi unresolved_tests random reverse lower_order'.split()).to_csv(src/'retest_paired.csv',index=False)
     # Minimize tests + r * rounds, with independent schedules for each date.
     costs = pd.DataFrame({'ratio':[0,.25,36/110,.5,153/161,1,2,117/51,3]})
     for key,t,k in [('single',q.upper,q.upper),('pairs',q.pair,q.rounds),('batch',q.batch,q.batch>0)]:

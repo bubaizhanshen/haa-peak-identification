@@ -89,7 +89,7 @@ a reference site.
 - `paired.py` compares descending HAA4 upper bounds with HAA5 using the
   same stopping rule. It retains native nondetect intervals, repeats the
   calculation without HAA5 priority scores and resamples systems in pairs
-  across strategies. Outputs are paired.csv, paired_dates.csv,
+  across strategies. Outputs are retest_paired.csv, paired_dates.csv,
   paired_systems.csv and round_costs.csv. A positive saved count means fewer
   tests under descending upper bounds. Costs assume separate rounds for
   each system date. The cost ratio is fixed overhead per round divided by
