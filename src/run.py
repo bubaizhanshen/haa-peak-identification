@@ -56,6 +56,7 @@ def main():
         "rank_check",
         "retest",
         "paired",
+        "adaptive",
         "precision_design",
         "switches",
         "censor",

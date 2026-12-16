@@ -86,6 +86,18 @@ Run them through the pipeline or pass the output directory to each script.
 The analysis includes all sites on eligible four-site dates, without rotating
 a reference site.
 
+- `adaptive.py` chooses between batches, pairs and singles using a depth-three
+  regression tree on coarsened measurements. schedule_cost.csv includes fivefold
+  system validation (primary), a pooled limit sensitivity analysis and a
+  later-system time split. schedule_oof.csv and schedule_later.csv give decisions
+  by date. Action codes 0, 1 and 2 mean batch, pairs and singles. Columns upper,
+  pair and rounds record outcomes for evaluation only. The saved and extra
+  columns are predicted differences from a batch. The ratio is the fixed cost
+  per round divided by the incremental cost of a test. Intervals resample
+  systems with fitted predictions fixed. schedule_tree.txt is descriptive,
+  fitted on all primary dates with a choice. Its three raw leaf outputs give
+  tests avoided by pairs and singles and rounds avoided by pairs relative to
+  completing every eligible test in pairs. See the script for feasibility bounds.
 - `paired.py` compares descending HAA4 upper bounds with HAA5 using the
   same stopping rule. It retains native nondetect intervals, repeats the
   calculation without HAA5 priority scores and resamples systems in pairs
