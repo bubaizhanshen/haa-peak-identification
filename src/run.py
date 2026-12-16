@@ -54,6 +54,8 @@ def main():
         "validation",
         "screen",
         "rank_check",
+        "retest",
+        "precision_design",
         "switches",
         "censor",
         "check_peaks",

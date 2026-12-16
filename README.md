@@ -78,3 +78,26 @@ possible sets of maximizers, then compares optimizing each rotation
 separately with applying one feasible site ranking to all four rotations
 (coupling.csv). Gains compare the joint model with history alone.
 These analyses use the U.S. inputs only.
+
+## Retesting and analytical sensitivity
+
+The U.S. scripts use the existing matched measurements and replay files.
+Run them through the pipeline or pass the output directory to each script.
+The analysis includes all sites on eligible four-site dates, without rotating
+a reference site.
+
+- `retest.py` masks one measured constituent and restores its archived result
+  only when the selection rule requests a test. It considers a batch of all
+  eligible samples, pairs and sequential orders. Counts include tests on dates
+  remaining unresolved. The hindsight minimum applies only to resolvable dates.
+  The script enumerates subsets and verifies the upper-bound order uses at
+  most one extra determination per resolvable date under nested intervals and
+  one equal-cost refinement per site. It writes retest.csv, precision.csv,
+  requirements.csv and heldout_limits.csv. The last table selects reporting
+  limits with one system excluded and scores that system.
+- `precision_design.py` evaluates conditional reductions in reporting limits
+  assuming continued nondetection (continued_nd.csv) and counts decisions
+  affected by joint rankings (decision_gain.csv).
+
+Test counts describe retrospective calculations on archived results. They
+exclude collection, holding-time constraints, batching overhead and assay costs.
