@@ -46,6 +46,14 @@ No network connection is needed after installation and data download.
   with selecting a date for a given site. switches.py counts improvements
   and losses in identification relative to history, averaging over ties.
   Each three-site comparison contributes one row to the paired calculation.
+- timing.py replays site selection using prior versus same-day HAA5 on
+  visits 2 through 4. validation.py repeats the final-visit contrast outside
+  the main panel in 2,529 systems with 2–22 fixed sites. The additional
+  systems have at least two synchronized visits, one analytical method and
+  consistent totals. See timing.csv and validation.csv. Differences subtract
+  the historical mean rule. A smaller gap is better. In validation.csv,
+  lower and upper bound the **reduction** in gap over feasible concentrations.
+  The lo and hi columns are 95% system bootstrap intervals.
 - ranks.py and certify.py evaluate ranking rules, interval endpoints and
   unambiguous peaks. censor.py considers the 75 possible rankings of four
   sites including ties. check_peaks.py independently verifies the critical

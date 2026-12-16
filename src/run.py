@@ -50,6 +50,8 @@ def main():
         "certify",
         "contrasts",
         "shortfall",
+        "timing",
+        "validation",
         "switches",
         "censor",
         "check_peaks",
