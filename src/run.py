@@ -55,6 +55,7 @@ def main():
         "screen",
         "rank_check",
         "retest",
+        "paired",
         "precision_design",
         "switches",
         "censor",

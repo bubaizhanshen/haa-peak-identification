@@ -86,6 +86,14 @@ Run them through the pipeline or pass the output directory to each script.
 The analysis includes all sites on eligible four-site dates, without rotating
 a reference site.
 
+- `paired.py` compares descending HAA4 upper bounds with HAA5 using the
+  same stopping rule. It retains native nondetect intervals, repeats the
+  calculation without HAA5 priority scores and resamples systems in pairs
+  across strategies. Outputs are paired.csv, paired_dates.csv,
+  paired_systems.csv and round_costs.csv. A positive saved count means fewer
+  tests under descending upper bounds. Costs assume separate rounds for
+  each system date. The cost ratio is fixed overhead per round divided by
+  marginal cost per test. Subgroups overlap.
 - `retest.py` masks one measured constituent and restores its archived result
   only when the selection rule requests a test. It considers a batch of all
   eligible samples, pairs and sequential orders. Counts include tests on dates
