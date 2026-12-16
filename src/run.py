@@ -52,6 +52,8 @@ def main():
         "shortfall",
         "timing",
         "validation",
+        "screen",
+        "rank_check",
         "switches",
         "censor",
         "check_peaks",

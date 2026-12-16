@@ -62,3 +62,19 @@ No network connection is needed after installation and data download.
 The assertions use the linked data releases above. Changes to the public
 records can change the matched cohort. The historical archive comparisons
 and Ontario analyses are outside the scope of this repository.
+
+## Four-site screening and rank constraints
+
+The pipeline runs screen.py and rank_check.py after reconstruction.
+The first evaluates every subset size from one to four (strategies.csv),
+absolute and relative losses (thresholds.csv), covariance scales
+(scale_corr.csv), exploratory monitoring strata (strata.csv and
+stratum_contrasts.csv), eligibility (representation.csv) and extra systems
+(four_extra.csv). HAA5 is fixed. Reported HAA4 sets nondetects to zero.
+Coverage counts any selected maximum and averages over tied subsets.
+Feasible miss ranges reflect censoring, whereas percentile intervals
+resample systems. The second script verifies the ranges using all 15
+possible sets of maximizers, then compares optimizing each rotation
+separately with applying one feasible site ranking to all four rotations
+(coupling.csv). Gains compare the joint model with history alone.
+These analyses use the U.S. inputs only.

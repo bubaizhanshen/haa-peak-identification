@@ -123,6 +123,8 @@ def match_aggregates(compound, aggregate):
         "TOC_lo",
         "TOC_hi",
         "disinfectant",
+        "Size",
+        "FacilityWaterType",
     ]
     result = compound.merge(
         aggregate[[*KEY, *optional]],
